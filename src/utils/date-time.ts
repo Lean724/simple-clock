@@ -247,6 +247,13 @@ export function formatLongDate(
       break;
     }
 
+    case 'pl':
+    case 'nl': {
+      const datePart = showYear ? `${day} ${month} ${year}` : `${day} ${month}`;
+      formatted = weekday ? `${weekday}, ${datePart}` : datePart;
+      break;
+    }
+
     case 'en':
     default: {
       const order = config.short_date_order ?? DEFAULT_CONFIG.short_date_order;

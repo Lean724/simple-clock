@@ -8,6 +8,8 @@ export type SupportedLanguage =
   | 'ru'
   | 'de'
   | 'fr'
+  | 'pl'
+  | 'nl'
   | 'zh-Hans';
 
 export type ResolvedLanguage = Exclude<SupportedLanguage, 'auto'>;
