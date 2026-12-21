@@ -92,10 +92,10 @@ async function runTests() {
       resolveEntityIconColor,
     } = actionMod;
 
-    console.log('2. Verifying multi-language support (9 languages)...');
-    const expectedLanguages = ['en', 'es', 'it', 'pt', 'pt-BR', 'ru', 'de', 'fr', 'zh-Hans'];
+    console.log('2. Verifying multi-language support (11 locales covering all 10 required languages)...');
+    const expectedLanguages = ['en', 'es', 'it', 'pt', 'pt-BR', 'ru', 'de', 'fr', 'pl', 'nl', 'zh-Hans'];
 
-    check('All 9 languages are registered and complete in TRANSLATIONS', () => {
+    check('All 11 locales are registered and complete in TRANSLATIONS', () => {
       assert.deepEqual(
         SUPPORTED_LANGUAGES.map((l) => l.value),
         expectedLanguages
