@@ -1,82 +1,93 @@
 # Simple Clock Card
 
-A customizable **Home Assistant Lovelace clock card** with a real-time digital clock, date and status entities. It is fully configurable from the Home Assistant Visual Editor, with no YAML required.
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://github.com/hacs/default)
+[![Release](https://img.shields.io/github/v/release/Lean724/simple-clock?color=green)](https://github.com/Lean724/simple-clock/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A clean, modern **digital clock, date, and status card** for Home Assistant dashboards. Make it bold on a wall panel, or go completely transparent to float effortlessly over your favorite wallpaper—configured **100% from the visual editor**, with zero YAML required.
 
 ![Simple Clock Card Preview](images/preview.png)
 
-### Transparent & Floating Dashboard Mode
-Seamlessly blend the clock directly into your dashboard background or wallpaper with 0% opacity, optional glassmorphism blur, and hidden borders:
+### Transparent & Floating Mode
+Blend the clock directly into any background with 0% opacity, optional frosted-glass blur, and hidden borders:
 
 ![Transparent Card Preview](images/transparent-preview.jpg)
 
-## Features
+---
 
-- **100% Visual Configuration**: Built with native Home Assistant `ha-selector` controls organized into expandable sections (`Clock`, `Date & Language`, `Status Entities (3)`, `Size & Typography`, `Colors & Transparency`, `Interactions`).
-- **Flexible Time Display**:
-  - Hours only (`HH`), Hours & Minutes (`HH:MM`), or Hours, Minutes & Seconds (`HH:MM:SS`).
-  - Seconds style: same size inline, small superscript, or small subscript.
-  - 24-hour or 12-hour (`AM/PM` inline, superscript, subscript, or below).
-  - Leading zero toggle, blinking `:` separator toggle, and optional custom IANA timezone.
-- **Multi-Language Support (9 Languages + Auto)**:
-  - Automatic detection from Home Assistant language (`auto`), or force any language:
-    - `en` — English
-    - `es` — Español
-    - `it` — Italiano
-    - `pt` — Português
-    - `pt-BR` — Português do Brasil
-    - `ru` — Русский
-    - `de` — Deutsch
-    - `fr` — Français
-    - `zh-Hans` — 简体中文
-  - Translates both long dates (weekday & month names with authentic grammar) and the Visual Editor interface.
-- **Short & Long Date Formats**:
-  - Short date order: `DD/MM/YYYY`, `MM/DD/YYYY`, or `YYYY/MM/DD` with configurable separator (`/`, `-`, `.`) and 2/4-digit year.
-  - Long date options: full/short/hidden weekday, full/abbreviated month, show/hide year, capitalization toggle.
-  - Combined mode: Weekday + Short date.
-  - Place date above or below the clock.
-- **3 Status Entity Slots**:
-  - Up to 3 optional status chips placed above or below the clock.
-  - Pick any entity **and optionally select any entity attribute** (for example `temperature` or `humidity` from a `weather.*` entity).
-  - Customize icon, per-entity `icon_color` (falling back to the global `entity_icon_color`), name, unit, and visibility toggles per slot.
-  - Configure independent `tap_action`, `double_tap_action`, and `hold_action` for each entity slot (`tap_action` defaults to `more-info`).
-- **Card-Level Interactions**:
-  - Configure `tap_action`, `double_tap_action`, and `hold_action` on the entire card (`more-info`, `toggle`, `navigate`, `url`, `perform-action`, `assist`, or `none`).
-  - Interactive entity chips isolate pointer and keyboard events so tapping an entity never triggers card-level actions simultaneously.
-- **Size, Typography, Colors & Transparency**:
-  - Independent sliders for card padding, minimum height, clock size, seconds/AM-PM size, date size, entity size, spacing, corner radius, alignment, font weight, and font style.
-  - Supports Home Assistant **Sections** grid resizing (`getGridOptions`).
-  - Custom text colors, icon color, background color, background opacity (`0%`–`100%`), glassmorphism backdrop blur, and toggles to hide card border and shadow.
+## What You Can Do
 
+- **Style It Your Way:** Adjust 12h/24h format, optional seconds (inline, superscript, or subscript), blinking colon, font weight, alignment, spacing, and custom colors—all with live visual sliders.
+- **Float Over Wallpapers:** Lower background opacity down to `0%`, add subtle glassmorphism blur, and hide borders or shadows for a sleek lock-screen look.
+- **Add Up to 3 Interactive Status Chips:** Display temperature, humidity, weather attributes, alarm state, or any sensor above or below the clock. Customize each chip's icon, color, and unit—and tap, double-tap, or hold any chip independently from the card itself.
+- **Natural Localized Dates:** Choose short, long, or combined date formats with authentic weekday and month grammar in your language—or display a **custom timezone** for remote work and travel.
+- **Full Card Actions & Sections Support:** Assign tap, double-tap, and hold actions to the entire card and resize it seamlessly inside Home Assistant **Sections** dashboards.
+
+<!-- ha-marketplace:exclude-start -->
 ---
 
 ## Installation
 
-### Marketplace / HACS (Recommended)
+### Home Assistant Marketplace (Recommended)
 
-1. In Home Assistant, open **Marketplace** (via **Settings → Marketplace**) or **HACS**.
-2. Search for **Simple Clock Card**.
-3. Click **Download**.
-4. Reload your browser or dashboard resources when prompted.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Lean724&repository=simple-clock&category=plugin)
 
-### Manual Installation
+1. In Home Assistant, open **Settings → Marketplace** *(or **HACS** on older versions)*.
+2. Search for **Simple Clock Card** and click **Install** *(or **Download**)*.
+3. Reload your browser or dashboard resources when prompted, then add **Simple Clock Card** from the visual card picker.
 
-1. Download `simple-clock-card.js` (from the repository root or `dist/simple-clock-card.js`).
+<details>
+<summary>Manual Installation</summary>
+
+1. Download `simple-clock-card.js` from the [Releases](https://github.com/Lean724/simple-clock/releases) page.
 2. Copy it into `<config>/www/simple-clock-card.js`.
-3. In Home Assistant, go to **Settings → Dashboards → Resources → Add Resource**:
-   - URL: `/local/simple-clock-card.js`
-   - Resource type: **JavaScript Module**
-4. Reload your browser and add **Simple Clock Card** from the visual card picker.
+3. Go to **Settings → Dashboards → Resources → Add Resource**:
+   - **URL:** `/local/simple-clock-card.js`
+   - **Resource type:** `JavaScript Module`
+4. Refresh your browser.
+
+</details>
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
-## Development
+## Dashboard Ideas
 
-```bash
-npm install
-npm run typecheck
-npm run build
-npm test
+- **Wallpanel Hero Header:** Float a transparent clock over a live photo or scenic wallpaper with outdoor temperature, indoor humidity, and alarm status right underneath.
+- **Bedside Nightstand Display:** Dimmed typography on a dark background with tap-to-toggle bedroom lights and a quick morning alarm chip.
+- **World Clock for Remote Teams:** Place two compact clocks side by side using custom IANA timezones (e.g. `America/New_York` and `Europe/Madrid`).
+
+<details>
+<summary>Example YAML: Transparent Floating Clock with Status Chips</summary>
+
+```yaml
+type: custom:simple-clock-card
+time_format: "24"
+show_seconds: false
+show_date: true
+date_format: long
+background_opacity: 0
+hide_border: true
+hide_shadow: true
+entities:
+  - entity: weather.home
+    attribute: temperature
+    icon: mdi:thermometer
+    unit: "°C"
+  - entity: sensor.living_room_humidity
+    icon: mdi:water-percent
+    unit: "%"
 ```
 
-- `npm run build` outputs the compiled bundle to `dist/simple-clock-card.js` and copies it to `simple-clock-card.js`.
-- `npm test` runs `tests/verify.mjs` to verify multi-language localization, date/time formatting, transparency utilities, entity attribute extraction, and the generated bundles.
+</details>
+
+---
+
+## Supported Languages
+
+Automatically follows your Home Assistant language (or choose manually) across **10 languages**:
+English (`en`), Español (`es`), 简体中文 (`zh-Hans`), Deutsch (`de`), Italiano (`it`), Français (`fr`), Português (`pt` / `pt-BR`), Русский (`ru`), Polski (`pl`), and Nederlands (`nl`).
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
